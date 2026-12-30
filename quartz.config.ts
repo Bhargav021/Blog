@@ -12,7 +12,7 @@ const config: QuartzConfig = {
     pageTitleSuffix: "",
     enableSPA: true,
     enablePopovers: true,
-    analytics: null,
+    analytics: { provider: "google", tagId: "G-GW4XRTMFB4" },
     locale: "en-US",
     baseUrl: "bhargavlimbasia.com",
     ignorePatterns: ["private", "templates", ".obsidian"],

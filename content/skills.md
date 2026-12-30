@@ -89,7 +89,7 @@ flowchart LR
   VZ2 --> T_VZ2[Validation Logging, Metric Monitoring]
   VZ3 --> T_VZ3[Git, Jupyter, Reproducible Workflows]
 
-  T_ML1 --> P1[Brain Tumor Segmentation BraTS-PEDs<br/>1000+ MRI scans, +8% Dice, less than 20 min per epoch]
+  T_ML1 --> P1[Brain Tumor Segmentation BraTS-PEDs<br/>259 patients, 0.88 whole-tumor Dice, 5-fold cross-validation]
   T_ML2 --> P2[Air Pollution Forecasting<br/>LSTM and ARIMA, RMSE about 15.9, correlation about 0.88]
   T_ML3 --> P3[SE-ResNet Eye Disease Model<br/>96% accuracy, 84k images, IEEE publication]
 
@@ -139,10 +139,9 @@ flowchart LR
 <h3 id="card-brats">Brain Tumor Segmentation - BraTS-PEDs</h3>
 
 - Problem: pediatric MRI segmentation with class imbalance and noisy labels.
-- Approach: TorchIO and MONAI preprocessing, 3D modeling, composite losses, and optimized training.
-- Tech: PyTorch, MONAI, TorchIO, SimpleITK.
-- Metrics: 1000+ MRI scans, +8% Dice, less than 20 minutes per epoch.
-- Link: [BraTs Challenge](https://github.com/Bhargav021/BraTs-Challenge-6)
+- Approach: masked z-score preprocessing, a 3D U-Net, 5-fold cross-validation, and error-budget analysis.
+- Tech: PyTorch, 3D U-Net, distributed training (DDP), mixed precision.
+- Metrics: 0.88 mean Dice on whole tumors across 259 patients.
 
 <h3 id="card-air">Air Pollution Forecasting</h3>
 
